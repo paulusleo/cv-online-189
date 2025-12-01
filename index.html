@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CV - Paulus Leo Martin</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --page-bg: #020617;
+      --card-bg: #020617;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.18);
+      --text: #e5f0ff;
+      --muted: #94a3b8;
+      --strong: #f9fafb;
+      --success: #22c55e;
+      --radius-lg: 22px;
+      --radius-md: 14px;
+      --pill: 999px;
+      --shadow-page: 0 32px 80px rgba(15, 23, 42, 0.9);
+      --shadow-soft: 0 20px 50px rgba(15, 23, 42, 0.95);
+      --transition: 0.25s ease-out;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: "Poppins", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #1f2937 0, #020617 55%, #000 100%);
+      color: var(--text);
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 24px 8px;
+    }
+
+    .page-shell {
+      width: min(900px, 100%);
+      margin: auto;
+    }
+
+    .cv-page {
+      background: radial-gradient(circle at top, #020617 0, #020617 50%, #02010a 100%);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-page);
+      border: 1px solid rgba(148, 163, 184, 0.45);
+      padding: 24px 26px 18px;
+      position: relative;
+      overflow: hidden;
+      opacity: 0;
+      transform: translateY(26px) scale(0.98);
+      animation: fadeInUp 0.9s ease-out forwards, floatCard 6s ease-in-out infinite;
+    }
+
+    .cv-page::before {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      background:
+        radial-gradient(circle at -10% 0, rgba(56, 189, 248, 0.23), transparent 55%),
+        radial-gradient(circle at 110% 100%, rgba(129, 140, 248, 0.3), transparent 55%);
+      opacity: 0.9;
+      pointer-events: none;
+    }
+
+    .cv-inner {
+      position: relative;
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 22px;
+      z-index: 1;
+    }
+
+    /* SIDEBAR */
+    .sidebar {
+      background: rgba(15, 23, 42, 0.96);
+      border-radius: var(--radius-md);
+      padding: 18px 16px 14px;
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .photo-wrapper {
+      position: relative;
+      border-radius: var(--radius-md);
+      padding: 8px;
+      background: linear-gradient(140deg, rgba(148, 163, 184, 0.4), rgba(15, 23, 42, 0.9));
+      transition: transform 0.4s ease-out, box-shadow 0.4s ease-out;
+    }
+    .photo-wrapper:hover {
+      transform: translateY(-4px) scale(1.02);
+      box-shadow: 0 18px 45px rgba(56, 189, 248, 0.35);
+    }
+
+    .photo-inner {
+      position: relative;
+      border-radius: calc(var(--radius-md) - 4px);
+      overflow: hidden;
+      background: #020617;
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      min-height: 220px;
+    }
+
+    .photo-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transform: scale(1.03);
+      filter: saturate(1.08) contrast(1.07);
+      transition: transform 0.6s ease-out, filter 0.6s ease-out, box-shadow 0.6s ease-out;
+    }
+
+    .photo-inner:hover img {
+      transform: scale(1.06) translateY(-2px);
+      filter: saturate(1.12) contrast(1.1);
+      box-shadow: 0 0 30px rgba(56, 189, 248, 0.5);
+    }
+
+    .photo-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(15, 23, 42, 0.82), transparent 55%);
+    }
+
+    .photo-footer {
+      position: absolute;
+      left: 10px;
+      right: 10px;
+      bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.72rem;
+    }
+
+    .badge-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 9px;
+      border-radius: var(--pill);
+      background: rgba(15, 23, 42, 0.92);
+      border: 1px solid rgba(148, 163, 184, 0.55);
+      backdrop-filter: blur(10px);
+    }
+
+    .badge-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--success);
+      box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.25);
+      animation: pulseDot 1.8s ease-out infinite;
+    }
+
+    .badge-right {
+      padding: 4px 8px;
+      border-radius: var(--pill);
+      background: rgba(15, 23, 42, 0.86);
+      border: 1px solid rgba(148, 163, 184, 0.45);
+      font-size: 0.68rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    #fotoError {
+      margin-top: 4px;
+      font-size: 0.7rem;
+      color: #fb7185;
+      display: none;
+    }
+
+    .section-label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .sidebar-title {
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin: 0 0 8px;
+      color: var(--strong);
+    }
+
+    .contact-list,
+    .sidebar-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .contact-list li + li,
+    .sidebar-list li + li {
+      margin-top: 6px;
+    }
+
+    .contact-list span {
+      display: block;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: rgba(148, 163, 184, 0.9);
+    }
+
+    .contact-list a {
+      color: var(--text);
+      text-decoration: none;
+    }
+    .contact-list a:hover { color: var(--accent); }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 4px;
+    }
+    .chip {
+      font-size: 0.72rem;
+      padding: 4px 7px;
+      border-radius: var(--pill);
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      background: rgba(15, 23, 42, 0.9);
+      color: rgba(226, 232, 240, 0.92);
+    }
+
+    .skill-bars {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 6px;
+    }
+    .skill-label-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+    .skill-bar {
+      width: 100%;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(30, 64, 175, 0.4);
+      overflow: hidden;
+    }
+    .skill-bar-fill {
+      width: 0;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--accent), var(--success));
+      transition: width 0.9s ease-out;
+    }
+
+    /* MAIN */
+    .main {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .header-block {
+      padding: 16px 18px 14px;
+      border-radius: var(--radius-md);
+      background: rgba(15, 23, 42, 0.96);
+      border: 1px solid rgba(148, 163, 184, 0.7);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .name-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+    .name-main {
+      font-size: 1.7rem;
+      letter-spacing: -0.03em;
+      margin: 0;
+    }
+    .name-main span { color: var(--accent); }
+    .role-main {
+      margin: 0;
+      font-size: 0.9rem;
+      color: rgba(226, 232, 240, 0.9);
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .meta-item span { display: block; }
+    .meta-item .label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: rgba(148, 163, 184, 0.9);
+    }
+
+    .summary {
+      margin-top: 8px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .section {
+      padding: 12px 16px 10px;
+      border-radius: var(--radius-md);
+      background: rgba(15, 23, 42, 0.94);
+      border: 1px solid rgba(148, 163, 184, 0.5);
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 6px;
+    }
+    .section-header h2 {
+      margin: 0;
+      font-size: 1rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .section-header span {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 4px;
+      border-left: 1px solid rgba(148, 163, 184, 0.6);
+      padding-left: 14px;
+    }
+    .timeline-item {
+      position: relative;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .timeline-dot {
+      position: absolute;
+      left: -18px;
+      top: 4px;
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: var(--accent);
+      box-shadow: 0 0 0 4px var(--accent-soft);
+    }
+    .timeline-title {
+      font-size: 0.9rem;
+      color: var(--strong);
+      margin-bottom: 2px;
+    }
+    .timeline-meta {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .two-col-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 2px 16px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .project-list {
+      list-style: none;
+      padding: 0;
+      margin: 2px 0 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .project-list li + li { margin-top: 4px; }
+    .project-name {
+      font-weight: 500;
+      color: var(--strong);
+    }
+
+    .bottom-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 10px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .bottom-actions {
+      display: flex;
+      gap: 8px;
+    }
+    .btn-ghost {
+      padding: 5px 12px;
+      border-radius: var(--pill);
+      border: 1px solid rgba(148, 163, 184, 0.7);
+      background: rgba(15, 23, 42, 0.96);
+      color: var(--text);
+      font-size: 0.78rem;
+      cursor: pointer;
+      transition: background var(--transition), border-color var(--transition), transform var(--transition);
+    }
+    .btn-ghost:hover {
+      background: rgba(15, 23, 42, 1);
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    /* Animations */
+    @keyframes fadeInUp {
+      0% {
+        opacity: 0;
+        transform: translateY(26px) scale(0.98);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes floatCard {
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-6px);
+      }
+    }
+
+    @keyframes pulseDot {
+      0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.26); }
+      70% { transform: scale(1.06); box-shadow: 0 0 0 10px rgba(34, 197, 94, 0); }
+      100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+    }
+
+    @media (max-width: 720px) {
+      body { padding: 12px 4px; }
+      .cv-page {
+        border-radius: 0;
+        box-shadow: none;
+        border: none;
+        padding: 16px 10px;
+      }
+      .cv-inner {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .sidebar { order: 2; }
+      .main { order: 1; }
+    }
+
+    @media print {
+      @page { size: A4; margin: 10mm; }
+      body {
+        background: #ffffff;
+        padding: 0;
+      }
+      .page-shell {
+        width: auto;
+        margin: 0;
+      }
+      .cv-page {
+        border-radius: 0;
+        box-shadow: none;
+        border: none;
+        background: #ffffff;
+        animation: none;
+      }
+      .cv-page::before { display: none; }
+      .btn-ghost { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <div class="cv-page">
+      <div class="cv-inner">
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+          <div class="photo-wrapper">
+            <div class="photo-inner">
+              <!-- Foto harus berada di folder yang sama dengan file HTML ini -->
+              <img
+                id="foto-paulus"
+                src="image.jpg"
+                alt="Foto Paulus Leo Martin"
+              />
+              <div class="photo-overlay"></div>
+              <div class="photo-footer">
+                <div class="badge-left">
+                  <span class="badge-dot"></span>
+                  <span>Available for internship</span>
+                </div>
+                <span class="badge-right">PLM</span>
+              </div>
+            </div>
+          </div>
+          <p id="fotoError">
+            Foto tidak ditemukan. Pastikan file bernama
+            <strong>image.jpg</strong>
+            berada di folder yang sama dengan file CV.
+          </p>
+
+          <section>
+            <div class="section-label">Kontak</div>
+            <h3 class="sidebar-title">Informasi Kontak</h3>
+            <ul class="contact-list">
+              <li>
+                <span>Email</span>
+                <a href="mailto:paulus.leo@example.com">paulus.leo@example.com</a>
+              </li>
+              <li>
+                <span>Telepon</span>
+                <a href="tel:+6281234567890">+62 812-3456-7890</a>
+              </li>
+              <li>
+                <span>GitHub</span>
+                <a href="https://github.com/username" target="_blank">github.com/username</a>
+              </li>
+              <li>
+                <span>LinkedIn</span>
+                <a href="https://www.linkedin.com/in/username" target="_blank">linkedin.com/in/username</a>
+              </li>
+              <li>
+                <span>Lokasi</span>
+                Indonesia (WIB)
+              </li>
+            </ul>
+          </section>
+
+          <section>
+            <div class="section-label">Keahlian</div>
+            <h3 class="sidebar-title">Teknis Utama</h3>
+            <div class="chip-row">
+              <span class="chip">HTML5 / CSS3</span>
+              <span class="chip">JavaScript</span>
+              <span class="chip">PHP · Laravel</span>
+              <span class="chip">Flutter · Dart</span>
+              <span class="chip">Python</span>
+              <span class="chip">MySQL</span>
+            </div>
+            <div class="skill-bars">
+              <div>
+                <div class="skill-label-row">
+                  <span>Web Development</span>
+                  <span>Intermediate</span>
+                </div>
+                <div class="skill-bar">
+                  <div class="skill-bar-fill" data-fill="85"></div>
+                </div>
+              </div>
+              <div>
+                <div class="skill-label-row">
+                  <span>Mobile (Flutter)</span>
+                  <span>Intermediate</span>
+                </div>
+                <div class="skill-bar">
+                  <div class="skill-bar-fill" data-fill="75"></div>
+                </div>
+              </div>
+              <div>
+                <div class="skill-label-row">
+                  <span>Problem Solving</span>
+                  <span>Strong</span>
+                </div>
+                <div class="skill-bar">
+                  <div class="skill-bar-fill" data-fill="88"></div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section>
+            <div class="section-label">Soft Skills</div>
+            <ul class="sidebar-list">
+              <li>Kerja tim & komunikasi</li>
+              <li>Adaptif terhadap teknologi baru</li>
+              <li>Manajemen waktu & deadline</li>
+              <li>Kemampuan debugging dan analitis</li>
+            </ul>
+          </section>
+        </aside>
+
+        <!-- MAIN -->
+        <main class="main">
+          <section class="header-block">
+            <div class="name-row">
+              <div>
+                <h1 class="name-main">Paulus <span>Leo</span> Martin</h1>
+                <p class="role-main">Undergraduate Software Developer · Semester 5</p>
+              </div>
+            </div>
+            <div class="meta-row">
+              <div class="meta-item">
+                <span class="label">Status</span>
+                <span>Mahasiswa S1 (20 tahun)</span>
+              </div>
+              <div class="meta-item">
+                <span class="label">Fokus</span>
+                <span>Web & Mobile Development</span>
+              </div>
+              <div class="meta-item">
+                <span class="label">Bahasa</span>
+                <span>Indonesia (aktif), Inggris (pasif)</span>
+              </div>
+            </div>
+            <p class="summary">
+              Mahasiswa pemrograman semester 5 dengan minat pada pengembangan web, aplikasi mobile, dan visualisasi data.
+              Terbiasa menulis kode yang rapi dan terstruktur menggunakan HTML, CSS, JavaScript, PHP (Laravel), Python, dan Flutter,
+              serta nyaman bekerja dengan deadline dan proses debugging.
+            </p>
+          </section>
+
+          <section class="section">
+            <div class="section-header">
+              <h2>Pendidikan</h2>
+              <span>Akademik</span>
+            </div>
+            <div class="timeline">
+              <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-title">Sarjana (S1) – Semester 5</div>
+                <div class="timeline-meta">2023 – Sekarang · Program Studi Informatika / Sistem Informasi</div>
+                <p>
+                  Fokus pada pemrograman web, mobile, basis data, dan pengolahan data. Aktif mengerjakan proyek praktikum
+                  dan tugas kelompok menggunakan Laravel, Flutter, dan Python.
+                </p>
+              </div>
+              <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-title">Pendidikan Menengah</div>
+                <div class="timeline-meta">Sebelum 2023</div>
+                <p>
+                  Membangun dasar logika pemrograman dan minat terhadap teknologi informasi melalui kegiatan belajar mandiri
+                  dan praktikum komputer.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <section class="section">
+            <div class="section-header">
+              <h2>Pengalaman & Proyek</h2>
+              <span>Akademik & Mandiri</span>
+            </div>
+            <ul class="project-list">
+              <li>
+                <span class="project-name">CV Online Responsif</span> – CV satu halaman modern dan siap cetak menggunakan HTML dan CSS,
+                dengan layout dua kolom dan tipografi yang terstruktur.
+              </li>
+              <li>
+                <span class="project-name">REST API dengan Laravel</span> – Implementasi REST API sederhana (Laravel 10/11) untuk tugas kuliah,
+                mencakup routing, controller, dan struktur kode yang rapi.
+              </li>
+              <li>
+                <span class="project-name">Aplikasi Mobile Flutter</span> – Aplikasi mobile dasar dengan Flutter yang menampilkan data, navigasi beberapa halaman,
+                dan layout responsif.
+              </li>
+              <li>
+                <span class="project-name">Proyek Web Dasar</span> – Website statis dan dinamis sederhana menggunakan HTML, CSS, JavaScript, dan PHP
+                sebagai latihan full‑stack awal.
+              </li>
+            </ul>
+          </section>
+
+          <section class="section">
+            <div class="section-header">
+              <h2>Keahlian Detail</h2>
+              <span>Teknis</span>
+            </div>
+            <div class="two-col-list">
+              <div>HTML5, CSS3 (Flexbox, Grid)</div>
+              <div>JavaScript (ES6+), DOM</div>
+              <div>PHP & Laravel (MVC, REST)</div>
+              <div>MySQL / MariaDB dasar</div>
+              <div>Flutter & Dart</div>
+              <div>Python (data processing & visualisasi)</div>
+              <div>Git & GitHub dasar</div>
+              <div>Responsive Web Design</div>
+            </div>
+          </section>
+
+          <section class="section">
+            <div class="section-header">
+              <h2>Ringkasan Tambahan</h2>
+              <span>Profil</span>
+            </div>
+            <p style="font-size:0.9rem;color:var(--muted);margin:0;">
+              Terbiasa menggunakan Visual Studio Code dan tools modern lain untuk mengerjakan proyek kuliah.
+              Tertarik mengeksplorasi arsitektur aplikasi yang bersih serta praktik terbaik dalam penulisan kode dan desain antarmuka.
+            </p>
+          </section>
+
+          <div class="bottom-bar">
+            <span>CV · Paulus Leo Martin · <span id="year"></span></span>
+            <div class="bottom-actions">
+              <button class="btn-ghost" onclick="window.print()">Print / Save PDF</button>
+              <button class="btn-ghost" onclick="downloadCV()">Download HTML</button>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Tahun dinamis
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Isi bar skill
+    document.querySelectorAll(".skill-bar-fill").forEach((bar) => {
+      const target = bar.getAttribute("data-fill") || 0;
+      requestAnimationFrame(() => (bar.style.width = target + "%"));
+    });
+
+    // Fallback foto & pesan error
+    const foto = document.getElementById("foto-paulus");
+    const fotoError = document.getElementById("fotoError");
+
+    if (foto) {
+      foto.addEventListener("error", function () {
+        if (fotoError) {
+          fotoError.style.display = "block";
+        }
+      });
+    }
+
+    // Download HTML CV
+    function downloadCV() {
+      const html = document.documentElement.outerHTML;
+      const blob = new Blob([html], { type: "text/html" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "CV_Paulus_Leo_Martin.html";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+    window.downloadCV = downloadCV;
+  </script>
+</body>
+</html>
